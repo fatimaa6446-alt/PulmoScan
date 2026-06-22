@@ -1,0 +1,343 @@
+package com.pulmoscan.ui.screens.doctor
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import com.pulmoscan.ui.theme.DarkBg
+import com.pulmoscan.ui.theme.DarkCard
+import com.pulmoscan.ui.theme.Primary
+import com.pulmoscan.ui.theme.White
+
+@Composable
+fun DoctorDashboardScreenRefined(navController: NavHostController) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(DarkBg)
+    ) {
+        // Header
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column {
+                Text(
+                    "👨‍⚕️ Dr. Ahmed",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = White
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    "Pulmonologist",
+                    fontSize = 12.sp,
+                    color = Color(0xFF7FC8E0)
+                )
+            }
+            IconButton(onClick = { }, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    Icons.Filled.MoreVert,
+                    contentDescription = "Menu",
+                    tint = Primary,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+        }
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(horizontal = 20.dp)
+        ) {
+            item {
+                Text(
+                    "Welcome Back, Dr. Ahmed!",
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = White,
+                    modifier = Modifier.padding(bottom = 24.dp)
+                )
+            }
+
+            // Quick Stats Section
+            item {
+                Text(
+                    "📊 QUICK STATS",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF7FC8E0),
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+            }
+
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    DashboardStatCard(
+                        label = "Scans Today",
+                        value = "15",
+                        color = Primary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    DashboardStatCard(
+                        label = "New Patients",
+                        value = "3",
+                        color = Color(0xFF1DD1A1),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 28.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    DashboardStatCard(
+                        label = "Consultations",
+                        value = "5",
+                        color = Color(0xFFFF9800),
+                        modifier = Modifier.weight(1f)
+                    )
+                    DashboardStatCard(
+                        label = "Pending Tasks",
+                        value = "7",
+                        color = Color(0xFFF44336),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            // Recent Scans Section
+            item {
+                Text(
+                    "🔥 RECENT SCANS",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF7FC8E0),
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+            }
+
+            item {
+                RecentScanCard(
+                    patientName = "John Doe",
+                    status = "High Risk",
+                    statusColor = Color(0xFFF44336),
+                    time = "2 mins ago",
+                    diagnosis = "Pneumonia",
+                    onClick = { navController.navigate("doctor_scan") }
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            item {
+                RecentScanCard(
+                    patientName = "Sarah Smith",
+                    status = "Normal",
+                    statusColor = Color(0xFF1DD1A1),
+                    time = "5 mins ago",
+                    diagnosis = "Normal",
+                    onClick = { }
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            item {
+                RecentScanCard(
+                    patientName = "Mike Brown",
+                    status = "High Risk",
+                    statusColor = Color(0xFFF44336),
+                    time = "10 mins ago",
+                    diagnosis = "COVID-19",
+                    onClick = { }
+                )
+                Spacer(modifier = Modifier.height(60.dp))
+            }
+        }
+
+        // Bottom Navigation
+        BottomNavBarRefined(navController, "doctor")
+    }
+}
+
+@Composable
+private fun DashboardStatCard(
+    label: String,
+    value: String,
+    color: Color,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.height(110.dp),
+        colors = CardDefaults.cardColors(containerColor = DarkCard),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                value,
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold,
+                color = color
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                label,
+                fontSize = 11.sp,
+                color = Color(0xFF7FC8E0),
+                fontWeight = FontWeight.Medium
+            )
+        }
+    }
+}
+
+@Composable
+private fun RecentScanCard(
+    patientName: String,
+    status: String,
+    statusColor: Color,
+    time: String,
+    diagnosis: String,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        colors = CardDefaults.cardColors(containerColor = DarkCard),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "Patient: $patientName",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = White
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        "Diagnosis: $diagnosis",
+                        fontSize = 12.sp,
+                        color = Color(0xFF7FC8E0)
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .background(statusColor.copy(alpha = 0.2f), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text(
+                        status,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = statusColor
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                time,
+                fontSize = 11.sp,
+                color = Color(0xFF5A8A9B)
+            )
+        }
+    }
+}
+
+@Composable
+private fun BottomNavBarRefined(navController: NavHostController, userRole: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF0F2D3A))
+            .padding(vertical = 12.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            NavBarItemRefined("📤", "Upload", onClick = { navController.navigate("doctor_scan") })
+            NavBarItemRefined("📋", "Reports", onClick = { navController.navigate("doctor_reports") })
+            NavBarItemRefined("💬", "Chat", onClick = { navController.navigate("doctor_chat") })
+            NavBarItemRefined("👤", "Profile", onClick = { navController.navigate("doctor_profile") })
+        }
+    }
+}
+
+@Composable
+private fun NavBarItemRefined(emoji: String, label: String, onClick: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .padding(12.dp)
+    ) {
+        Text(emoji, fontSize = 20.sp)
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            label,
+            fontSize = 10.sp,
+            color = Color(0xFF7FC8E0),
+            fontWeight = FontWeight.Medium
+        )
+    }
+}

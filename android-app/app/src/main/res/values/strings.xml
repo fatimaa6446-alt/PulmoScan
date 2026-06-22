@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulmoScan</string>
+    <string name="app_description">AI-Powered Lung Health at Your Fingertips</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="auth_title">PulmoScan</string>
+    <string name="auth_subtitle">AI-Powered Lung Health at Your Fingertips</string>
+    <string name="auth_doctor">👨‍⚕️ Doctor</string>
+    <string name="auth_patient">👤 Patient</string>
+    <string name="auth_email_hint">you@example.com</string>
+    <string name="auth_password_hint">••••••••</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_remember_me">Remember me</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_sign_up">Sign Up</string>
+    <string name="auth_login">Login</string>
+    <string name="auth_error">Login failed. Please try again.</string>
+    <string name="auth_hint">Use any email and password (6+ chars) to explore</string>
+    <string name="auth_patient_features">Patient Features</string>
+    <string name="auth_feature_reports">✓ View analyzed reports</string>
+    <string name="auth_feature_analysis">✓ AI analysis results</string>
+    <string name="auth_feature_chat">✓ Chat with doctor</string>
+
+    <!-- Patient Dashboard -->
+    <string name="patient_greeting">Hello</string>
+    <string name="patient_subheading">Your lung health matters to us</string>
+    <string name="patient_welcome_title">Welcome Back, %s</string>
+    <string name="patient_welcome_description">View your X-ray reports analyzed by your doctor. Check the latest findings and follow-up recommendations.</string>
+    <string name="patient_view_reports">View My Reports</string>
+    <string name="patient_view_reports_desc">All your analyzed scans</string>
+    <string name="patient_contact_doctor">Contact Doctor</string>
+    <string name="patient_contact_doctor_desc">Send a message</string>
+    <string name="patient_reports_count">2 Reports</string>
+    <string name="patient_reports_shared">Shared by doctor</string>
+    <string name="patient_reviewed">Reviewed</string>
+    <string name="patient_latest_status">Latest status</string>
+    <string name="patient_assigned_doctor">Assigned Doctor</string>
+    <string name="patient_latest_report">✓ Latest Report</string>
+    <string name="patient_normal">Normal</string>
+    <string name="patient_confidence">Confidence: 96%</string>
+    <string name="patient_shared_days_ago">Shared 2 days ago</string>
+    <string name="patient_view_full_report">View Full Report</string>
+
+    <!-- Doctor Dashboard -->
+    <string name="doctor_welcome">Welcome</string>
+    <string name="doctor_specialty">Pulmonology Specialist</string>
+    <string name="doctor_todays_summary">Today\'s Summary</string>
+    <string name="doctor_summary_text">You have 5 pending reports and 2 patient consultations</string>
+    <string name="doctor_reports_pending">Reports</string>
+    <string name="doctor_reports_pending_count">5</string>
+    <string name="doctor_reports_status">Pending</string>
+    <string name="doctor_patients_assigned">Patients</string>
+    <string name="doctor_patients_count">12</string>
+    <string name="doctor_patients_status">Assigned</string>
+    <string name="doctor_messages_unread">Messages</string>
+    <string name="doctor_messages_count">8</string>
+    <string name="doctor_messages_status">Unread</string>
+    <string name="doctor_recent_patients">Recent Patients</string>
+    <string name="doctor_pending_review">Pending Review</string>
+    <string name="doctor_consultation">Consultation</string>
+    <string name="doctor_follow_up">Follow-up</string>
+    <string name="doctor_hours_ago">2 hours ago</string>
+    <string name="doctor_days_ago">1 day ago</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="loading">Loading...</string>
+    <string name="error">Error</string>
+    <string name="retry">Retry</string>
+    <string name="hospital">City Medical Center</string>
+</resources>

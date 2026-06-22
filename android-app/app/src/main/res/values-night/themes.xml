@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PulmoScan" parent="android:Theme.Material">
+        <item name="android:colorPrimary">@color/primary_dark</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/secondary_dark</item>
+        <item name="android:windowBackground">@color/gray_900</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textColorSecondary">@color/gray_300</item>
+    </style>
+</resources>

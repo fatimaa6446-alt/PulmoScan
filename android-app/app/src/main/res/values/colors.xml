@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Teal/Cyan Medical Theme -->
+    <color name="primary">#00D9D9</color>
+    <color name="primary_dark">#00B8B8</color>
+    <color name="secondary">#1DD1A1</color>
+    <color name="secondary_dark">#0FA68F</color>
+    <color name="tertiary">#00D9D9</color>
+    <color name="tertiary_dark">#00B8B8</color>
+
+    <!-- Dark Backgrounds -->
+    <color name="dark_bg">#0F2D3A</color>
+    <color name="dark_bg_alt">#1A3A45</color>
+    <color name="dark_card">#1A4A55</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="gray_50">#E8F4F8</color>
+    <color name="gray_100">#D1E8F0</color>
+    <color name="gray_200">#A8D8E8</color>
+    <color name="gray_300">#7FC8E0</color>
+    <color name="gray_400">#5FB8D8</color>
+    <color name="gray_500">#3FA8D0</color>
+    <color name="gray_600">#2F8CB8</color>
+    <color name="gray_700">#1F6A8A</color>
+    <color name="gray_800">#0F4860</color>
+    <color name="gray_900">#0A3844</color>
+
+    <color name="success">#1DD1A1</color>
+    <color name="error">#FF6B6B</color>
+    <color name="warning">#FFA500</color>
+</resources>
